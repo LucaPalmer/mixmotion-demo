@@ -1,0 +1,80 @@
+html,
+body {
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+body,
+.mixmotion-player {
+  background: black;
+}
+body :focus,
+.mixmotion-player :focus {
+  outline: 0;
+  outline-color: transparent;
+  outline-style: none;
+}
+
+.mixmotion-player {
+  height: 100vh;
+}
+.mixmotion-player > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.mixmotion-player .mixcloud-widget {
+  top: unset;
+  bottom: 0;
+  height: 60px;
+  z-index: 2;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.mixmotion-player .mixcloud-widget.show {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.mixmotion-player .mixmotion-player-ui.fade-in::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  pointer-events: none;
+}
+.mixmotion-player .mixmotion-player-ui.collapsed-mode.fade-in::before {
+  background: transparent;
+}
+.mixmotion-player__spinner {
+  fill: white;
+  margin: auto;
+  bottom: 6%;
+  right: 0;
+  z-index: 3;
+  width: 60px;
+  height: 60px;
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  -webkit-transform: translate3d(0, 0, 0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+  transform: translate3d(0, 0, 0);
+  transform: translateZ(0);
+}
+.mixmotion-player__spinner > .path {
+  transform-origin: center;
+  animation: spin 0.75s infinite linear;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}/*# sourceMappingURL=mixmotion-player.css.map */
